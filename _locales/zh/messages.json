@@ -91,6 +91,66 @@
         "message": "活动比较",
         "description": "IMMUTABLE"
     },
+    "menu_friends": {
+        "message": "与好友的活动"
+    },
+    "friends_intro": {
+        "message": "查看您与每个人一起骑行和跑步的次数。"
+    },
+    "friends_year": {
+        "message": "年份"
+    },
+    "friends_scan": {
+        "message": "统计活动"
+    },
+    "friends_rescan": {
+        "message": "重新统计"
+    },
+    "friends_not_scanned": {
+        "message": "该年份尚未统计。每次骑行和跑步都会在 Strava 上逐一查询，可能需要几分钟。"
+    },
+    "friends_listing": {
+        "message": "正在读取您的活动列表"
+    },
+    "friends_checking": {
+        "message": "正在查看有谁参加"
+    },
+    "friends_updated": {
+        "message": "上次统计"
+    },
+    "friends_summary": {
+        "message": "您的 $2 次骑行和跑步中有 $1 次有其他人参加。"
+    },
+    "friends_following_only": {
+        "message": "仅限我关注的人"
+    },
+    "friends_rides": {
+        "message": "骑行"
+    },
+    "friends_runs": {
+        "message": "跑步"
+    },
+    "friends_total": {
+        "message": "总计"
+    },
+    "friends_nobody": {
+        "message": "在您的活动中没有找到其他人。"
+    },
+    "friends_error": {
+        "message": "无法从 Strava 读取您的活动"
+    },
+    "friends_manual": {
+        "message": "Strava 遗漏的人"
+    },
+    "friends_manual_help": {
+        "message": "添加参加了活动但 Strava 未列出的人。请按 Strava 上的名称准确填写，以便计入同一个人。"
+    },
+    "friends_manual_activity": {
+        "message": "活动链接或 ID"
+    },
+    "friends_manual_other_year": {
+        "message": "不在该年份已统计的活动中"
+    },
     "flags": {
         "message": "标志"
     },

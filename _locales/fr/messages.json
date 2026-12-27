@@ -74,6 +74,66 @@
     "menu_performance_compare": {
         "message": "Comparer les activités"
     },
+    "menu_friends": {
+        "message": "Activités avec des amis"
+    },
+    "friends_intro": {
+        "message": "Découvrez combien de fois vous avez roulé et couru avec chaque personne."
+    },
+    "friends_year": {
+        "message": "Année"
+    },
+    "friends_scan": {
+        "message": "Compter les activités"
+    },
+    "friends_rescan": {
+        "message": "Recompter"
+    },
+    "friends_not_scanned": {
+        "message": "Cette année n'a pas encore été comptée. Chaque sortie et course est vérifiée une par une sur Strava, cela peut prendre quelques minutes."
+    },
+    "friends_listing": {
+        "message": "Lecture de votre liste d'activités"
+    },
+    "friends_checking": {
+        "message": "Vérification des participants"
+    },
+    "friends_updated": {
+        "message": "Dernier comptage"
+    },
+    "friends_summary": {
+        "message": "D'autres personnes étaient présentes sur $1 de vos $2 sorties et courses."
+    },
+    "friends_following_only": {
+        "message": "Seulement les personnes que je suis"
+    },
+    "friends_rides": {
+        "message": "Sorties vélo"
+    },
+    "friends_runs": {
+        "message": "Courses"
+    },
+    "friends_total": {
+        "message": "Total"
+    },
+    "friends_nobody": {
+        "message": "Personne d'autre n'a été trouvé sur vos activités."
+    },
+    "friends_error": {
+        "message": "Impossible de lire vos activités sur Strava"
+    },
+    "friends_manual": {
+        "message": "Personnes oubliées par Strava"
+    },
+    "friends_manual_help": {
+        "message": "Ajoutez une personne présente mais absente de Strava. Écrivez le nom exactement comme sur Strava pour l'associer à la même personne."
+    },
+    "friends_manual_activity": {
+        "message": "Lien ou ID de l'activité"
+    },
+    "friends_manual_other_year": {
+        "message": "Ne fait pas partie des activités comptées de cette année"
+    },
     "flags": {
         "message": "Drapeaux"
     },

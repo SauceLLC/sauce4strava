@@ -24,13 +24,19 @@
         href: '/sauce/performance/compare',
         icon: 'balance-scale-right-duotone',
     }*/];
+    const friendsMenu = [{
+        localeKey: '/menu_friends',
+        tmpText: 'Activities with Friends',
+        href: '/sauce/friends',
+        icon: 'biking-duotone',
+    }];
     const localesPromise = sauce.locale.getMessagesObject(
-        ['/performance', '/options', ...perfMenu.map(x => x.localeKey)],
+        ['/performance', '/options', ...[...perfMenu, ...friendsMenu].map(x => x.localeKey)],
         'menu_performance');
 
 
     function load() {
-        _loadPerf();
+        _loadSauceGroup();
         _loadOptions();
         _removeBadCSS();
     }
@@ -66,14 +72,9 @@
     }
 
 
-    function _loadPerf() {
-        if (!sauce.patronLegacy && sauce.isSafari()) {
-            // Only permit legacy safari from seeing this since we already let them.
-            return;
-        }
-        if (sauce.hideBonusFeatures) {
-            return;
-        }
+    function _loadSauceGroup() {
+        // Only permit legacy safari from seeing performance since we already let them.
+        const showPerf = !sauce.hideBonusFeatures && (sauce.patronLegacy || !sauce.isSafari());
         if (document.querySelector('#global-header .sauce-options-menu-group')) {
             return;
         }
@@ -82,16 +83,18 @@
         const callout = document.createElement('div');
         callout.classList.add('sauce-callout');
         const calloutSpan = document.createElement('span');
-        calloutSpan.textContent = `Sauce Performance`;
+        calloutSpan.textContent = showPerf ? `Sauce Performance` : `Sauce`;
         callout.appendChild(calloutSpan);
-        localesPromise.then(locales => calloutSpan.textContent = `Sauce ${locales.performance}`);
+        if (showPerf) {
+            localesPromise.then(locales => calloutSpan.textContent = `Sauce ${locales.performance}`);
+        }
         const calloutLogo = document.createElement('img');
         calloutLogo.src = sauce.getURL('images/logo_horiz_128x48.png');
         callout.appendChild(calloutLogo);
         group.appendChild(callout);
         const list = document.createElement('ul');
         group.appendChild(list);
-        for (const x of perfMenu) {
+        for (const x of [...(showPerf ? perfMenu : []), ...friendsMenu]) {
             const item = document.createElement('li');
             const a = document.createElement('a');
             const span = document.createElement('span');
@@ -101,7 +104,7 @@
                 span.textContent = x.tmpText;
             }
             if (x.localeKey) {
-                localesPromise.then(locales => span.textContent = locales[x.localeKey]);
+                localesPromise.then(locales => span.textContent = locales[x.localeKey.replace(/^\//, '')]);
             }
             if (x.icon) {
                 sauce.fetch(sauce.getURL(`images/fa/${x.icon}.svg`)).then(resp =>

@@ -73,6 +73,66 @@
     "menu_performance_compare": {
         "message": "Aktivitäten vergleichen"
     },
+    "menu_friends": {
+        "message": "Aktivitäten mit Freunden"
+    },
+    "friends_intro": {
+        "message": "Sieh, wie oft du mit wem gefahren und gelaufen bist."
+    },
+    "friends_year": {
+        "message": "Jahr"
+    },
+    "friends_scan": {
+        "message": "Aktivitäten zählen"
+    },
+    "friends_rescan": {
+        "message": "Neu zählen"
+    },
+    "friends_not_scanned": {
+        "message": "Dieses Jahr wurde noch nicht gezählt. Jede Fahrt und jeder Lauf wird einzeln bei Strava abgefragt, das kann ein paar Minuten dauern."
+    },
+    "friends_listing": {
+        "message": "Aktivitätenliste wird gelesen"
+    },
+    "friends_checking": {
+        "message": "Es wird geprüft, wer dabei war"
+    },
+    "friends_updated": {
+        "message": "Zuletzt gezählt"
+    },
+    "friends_summary": {
+        "message": "Bei $1 deiner $2 Fahrten und Läufe waren andere dabei."
+    },
+    "friends_following_only": {
+        "message": "Nur Personen, denen ich folge"
+    },
+    "friends_rides": {
+        "message": "Fahrten"
+    },
+    "friends_runs": {
+        "message": "Läufe"
+    },
+    "friends_total": {
+        "message": "Gesamt"
+    },
+    "friends_nobody": {
+        "message": "Bei deinen Aktivitäten wurde niemand sonst gefunden."
+    },
+    "friends_error": {
+        "message": "Deine Aktivitäten konnten nicht von Strava gelesen werden"
+    },
+    "friends_manual": {
+        "message": "Von Strava nicht erkannte Personen"
+    },
+    "friends_manual_help": {
+        "message": "Füge jemanden hinzu, der dabei war, aber bei Strava fehlt. Schreibe den Namen genau wie auf Strava, damit er derselben Person zugeordnet wird."
+    },
+    "friends_manual_activity": {
+        "message": "Aktivitätslink oder ID"
+    },
+    "friends_manual_other_year": {
+        "message": "Nicht unter den gezählten Aktivitäten dieses Jahres"
+    },
     "flags": {
         "message": "Flaggen"
     },

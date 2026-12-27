@@ -76,6 +76,66 @@
     "menu_performance_compare": {
         "message": "Comparar actividades"
     },
+    "menu_friends": {
+        "message": "Actividades con amigos"
+    },
+    "friends_intro": {
+        "message": "Mira cuántas veces has montado en bici y corrido con cada persona."
+    },
+    "friends_year": {
+        "message": "Año"
+    },
+    "friends_scan": {
+        "message": "Contar actividades"
+    },
+    "friends_rescan": {
+        "message": "Volver a contar"
+    },
+    "friends_not_scanned": {
+        "message": "Este año aún no se ha contado. Cada salida y carrera se consulta en Strava una por una, así que puede tardar unos minutos."
+    },
+    "friends_listing": {
+        "message": "Leyendo tu lista de actividades"
+    },
+    "friends_checking": {
+        "message": "Comprobando quién estaba"
+    },
+    "friends_updated": {
+        "message": "Último recuento"
+    },
+    "friends_summary": {
+        "message": "Había otras personas en $1 de tus $2 salidas y carreras."
+    },
+    "friends_following_only": {
+        "message": "Solo personas a las que sigo"
+    },
+    "friends_rides": {
+        "message": "Salidas en bici"
+    },
+    "friends_runs": {
+        "message": "Carreras"
+    },
+    "friends_total": {
+        "message": "Total"
+    },
+    "friends_nobody": {
+        "message": "No se encontró a nadie más en tus actividades."
+    },
+    "friends_error": {
+        "message": "No se pudieron leer tus actividades de Strava"
+    },
+    "friends_manual": {
+        "message": "Personas que Strava no detectó"
+    },
+    "friends_manual_help": {
+        "message": "Añade a alguien que estuvo pero que Strava no muestra. Escribe el nombre exactamente como en Strava para sumarlo a la misma persona."
+    },
+    "friends_manual_activity": {
+        "message": "Enlace o ID de la actividad"
+    },
+    "friends_manual_other_year": {
+        "message": "No está entre las actividades contadas de este año"
+    },
     "flags": {
         "message": "Banderas"
     },

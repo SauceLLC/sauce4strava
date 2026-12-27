@@ -77,6 +77,66 @@
     "menu_performance_compare": {
         "message": "Comparar atividades"
     },
+    "menu_friends": {
+        "message": "Atividades com amigos"
+    },
+    "friends_intro": {
+        "message": "Veja quantas vezes você pedalou e correu com cada pessoa."
+    },
+    "friends_year": {
+        "message": "Ano"
+    },
+    "friends_scan": {
+        "message": "Contar atividades"
+    },
+    "friends_rescan": {
+        "message": "Contar novamente"
+    },
+    "friends_not_scanned": {
+        "message": "Este ano ainda não foi contado. Cada pedalada e corrida é consultada no Strava uma a uma, então pode levar alguns minutos."
+    },
+    "friends_listing": {
+        "message": "Lendo sua lista de atividades"
+    },
+    "friends_checking": {
+        "message": "Verificando quem estava lá"
+    },
+    "friends_updated": {
+        "message": "Última contagem"
+    },
+    "friends_summary": {
+        "message": "Havia outras pessoas em $1 das suas $2 pedaladas e corridas."
+    },
+    "friends_following_only": {
+        "message": "Somente pessoas que eu sigo"
+    },
+    "friends_rides": {
+        "message": "Pedaladas"
+    },
+    "friends_runs": {
+        "message": "Corridas"
+    },
+    "friends_total": {
+        "message": "Total"
+    },
+    "friends_nobody": {
+        "message": "Ninguém mais foi encontrado nas suas atividades."
+    },
+    "friends_error": {
+        "message": "Não foi possível ler suas atividades do Strava"
+    },
+    "friends_manual": {
+        "message": "Pessoas que o Strava não detectou"
+    },
+    "friends_manual_help": {
+        "message": "Adicione alguém que estava lá, mas não aparece no Strava. Escreva o nome exatamente como no Strava para somar à mesma pessoa."
+    },
+    "friends_manual_activity": {
+        "message": "Link ou ID da atividade"
+    },
+    "friends_manual_other_year": {
+        "message": "Não está entre as atividades contadas deste ano"
+    },
     "flags": {
         "message": "Bandeiras"
     },

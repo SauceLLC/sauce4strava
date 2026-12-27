@@ -60,6 +60,7 @@ Feature Highlights
  * Weight and FTP overrides for all athletes
  * Inline comments system for activity page
  * Performance Predictor
+ * Yearly count of your rides and runs with friends
  * Dashboard features:
    * Hide virtual activities (except your own) *OPTION*
    * Hide promotions and challenges *OPTION*
