@@ -42,10 +42,6 @@
     "friends_total": {"message": "Total"},
     "friends_nobody": {"message": "Nobody else was found on your activities."},
     "friends_error": {"message": "Could not read your activities from Strava"},
-    "friends_manual": {"message": "People Strava missed"},
-    "friends_manual_help": {"message": "Add someone who was there but is not listed by Strava. Write the name exactly as on Strava so it is added to the same person."},
-    "friends_manual_activity": {"message": "Activity link or ID"},
-    "friends_manual_other_year": {"message": "Not among the counted activities of this year"},
 
     "flags": {"message": "Flags"},
     "tss": {"message": "TSS®"},

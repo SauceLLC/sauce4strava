@@ -16,18 +16,6 @@ sauce.ns('friendsPage', async ns => {
     const athleteId = Number(self.currentAthlete.id);
 
 
-    async function getManual() {
-        const stored = await sauce.storage.get('friends_manual');
-        return (stored && stored[athleteId]) || {};
-    }
-
-
-    function parseActivityId(value) {
-        const m = value.trim().match(/^([0-9]+)$|\/activities\/([0-9]+)/);
-        return m && (m[1] || m[2]);
-    }
-
-
     class PageView extends view.SauceView {
         static tpl = 'friends.html';
         static localeNS = 'friends';
@@ -38,8 +26,6 @@ sauce.ns('friendsPage', async ns => {
                 'change input[name="following-only"]': 'onFollowingOnlyChange',
                 'click .btn.scan': 'onScanClick',
                 'click .btn.cancel': 'onCancelClick',
-                'click .btn.manual-remove': 'onManualRemoveClick',
-                'submit .manual form': 'onManualSubmit',
             };
         }
 
@@ -48,7 +34,6 @@ sauce.ns('friendsPage', async ns => {
             this.maxYear = new Date().getFullYear();
             this.scanner = new sauce.friends.FriendsScanner(athleteId);
             this.scanner.addEventListener('progress', ev => this.showProgress(ev.data));
-            this.manual = await getManual();
             this.followingOnly = (await sauce.storage.getPref('friends.followingOnly')) ?? true;
             const year = Number(new URLSearchParams(location.search).get('year'));
             await this.loadYear(this.isValidYear(year) ? year : this.maxYear);
@@ -72,11 +57,8 @@ sauce.ns('friendsPage', async ns => {
             const activities = this.scan ? this.scan.activities : [];
             const {people, withFriends} = sauce.friends.countFriends(activities, {
                 followingOnly: this.followingOnly,
-                manual: this.manual,
                 selfId: athleteId,
             });
-            const activityNames = new Map(activities.map(x => [String(x.id), x.name || String(x.id)]));
-            const names = new Set(activities.flatMap(x => x.athletes.map(a => a.name)));
             return {
                 year: this.year,
                 maxYear: this.maxYear,
@@ -87,9 +69,6 @@ sauce.ns('friendsPage', async ns => {
                 people,
                 summary: await L.getMessage('friends_summary',
                                             [H.number(withFriends), H.number(activities.length)]),
-                manualEntries: Object.entries(this.manual).flatMap(([activityId, names]) =>
-                    names.map(name => ({activityId, name, activityName: activityNames.get(activityId)}))),
-                names: Array.from(names).sort((a, b) => a.localeCompare(b)),
                 humanNumber: H.number,
                 humanDate: x => H.datetime(x),
             };
@@ -167,34 +146,6 @@ sauce.ns('friendsPage', async ns => {
         async onCancelClick(ev) {
             ev.currentTarget.disabled = true;
             await this.scanner.cancel();
-        }
-
-        async onManualSubmit(ev) {
-            ev.preventDefault();
-            const data = new FormData(ev.currentTarget);
-            const activityId = parseActivityId(data.get('activity'));
-            const name = data.get('name').trim();
-            if (activityId && name) {
-                await this.updateManual(activityId, names => [...names.filter(x => x !== name), name]);
-            }
-        }
-
-        async onManualRemoveClick(ev) {
-            const {activity, name} = ev.currentTarget.dataset;
-            await this.updateManual(activity, names => names.filter(x => x !== name));
-        }
-
-        async updateManual(activityId, callback) {
-            const manual = await getManual();
-            const names = callback(manual[activityId] || []);
-            if (names.length) {
-                manual[activityId] = names;
-            } else {
-                delete manual[activityId];
-            }
-            await sauce.storage.update('friends_manual', {[athleteId]: manual});
-            this.manual = manual;
-            await this.render();
         }
     }
 

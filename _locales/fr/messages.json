@@ -122,18 +122,6 @@
     "friends_error": {
         "message": "Impossible de lire vos activités sur Strava"
     },
-    "friends_manual": {
-        "message": "Personnes oubliées par Strava"
-    },
-    "friends_manual_help": {
-        "message": "Ajoutez une personne présente mais absente de Strava. Écrivez le nom exactement comme sur Strava pour l'associer à la même personne."
-    },
-    "friends_manual_activity": {
-        "message": "Lien ou ID de l'activité"
-    },
-    "friends_manual_other_year": {
-        "message": "Ne fait pas partie des activités comptées de cette année"
-    },
     "flags": {
         "message": "Drapeaux"
     },

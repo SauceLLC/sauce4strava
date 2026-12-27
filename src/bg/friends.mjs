@@ -22,7 +22,7 @@ sauce.proxy.export(getScan, {namespace});
 
 /*
  * Finds who was on each ride and run of a year.  The raw findings are saved, not the counts, so
- * that changing the count settings or manual entries does not require more Strava requests.
+ * that changing the count settings does not require more Strava requests.
  */
 class FriendsScanner extends sauce.proxy.Eventing {
     constructor(athleteId) {

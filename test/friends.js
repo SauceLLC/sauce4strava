@@ -56,17 +56,5 @@
             assertEqualArray(rows(all), ['3,Stranger,2,0,2', '1,Ann,1,0,1']);
             assertEqual(all.withFriends, 2);
         },
-        function test_friends_manual_entries() {
-            const r = sauce.friends.countFriends([
-                {id: 10, group: 'rides', athletes: []},
-                {id: 11, group: 'runs', athletes: [ann]},
-            ], {manual: {
-                10: ['Ann', 'Zoe', 'Zoe'],  // Ann merges with the listed athlete, Zoe is only known by name
-                11: ['Ann'],  // Already listed
-                777: ['Bob'],  // Not one of the activities
-            }});
-            assertEqualArray(rows(r), ['1,Ann,1,1,2', ',Zoe,1,0,1']);
-            assertEqual(r.withFriends, 2);
-        },
     ]);
 })();

@@ -2813,40 +2813,25 @@ sauce.ns('friends', function() {
      * Count how often each person was on a set of activities.
      *
      * activities: [{id, group, athletes: [{id, name, following}]}]
-     * manual: {<activityId>: [name, ...]} - People that Strava missed.
      */
-    function countFriends(activities, {followingOnly=true, manual={}, selfId}={}) {
+    function countFriends(activities, {followingOnly=true, selfId}={}) {
         const groups = activities.map(x => ({
             ...x,
             athletes: x.athletes.filter(a => a.id !== selfId && (a.following || !followingOnly))
         }));
-        // Manual entries only have a name, so use it to find the athlete they belong to.
-        const idsByName = new Map();
-        for (const {id, name} of groups.flatMap(x => x.athletes)) {
-            if (!idsByName.has(name)) {
-                idsByName.set(name, id);
-            }
-        }
         const people = new Map();
         let withFriends = 0;
-        for (const {id: activityId, group, athletes} of groups) {
+        for (const {group, athletes} of groups) {
             // Strava can list the same person more than once on an activity.
             const present = new Map(athletes.map(x => [x.id, x.name]));
-            const listedNames = new Set(present.values());
-            for (const name of manual[activityId] || []) {
-                if (!listedNames.has(name)) {
-                    present.set(idsByName.get(name) ?? `manual:${name}`, name);
-                }
-            }
             if (present.size) {
                 withFriends++;
             }
-            for (const [key, name] of present) {
-                if (!people.has(key)) {
-                    const id = typeof key === 'number' ? key : null;
-                    people.set(key, {id, name, rides: 0, runs: 0, total: 0});
+            for (const [id, name] of present) {
+                if (!people.has(id)) {
+                    people.set(id, {id, name, rides: 0, runs: 0, total: 0});
                 }
-                const person = people.get(key);
+                const person = people.get(id);
                 person[group]++;
                 person.total++;
             }

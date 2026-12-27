@@ -25,12 +25,6 @@ async function scan() {
     await page.waitForSelector('.btn.scan');
 }
 
-async function addManual(activity, name) {
-    await page.fill('.manual input[name="activity"]', activity);
-    await page.fill('.manual input[name="name"]', name);
-    await page.click('.manual button[type="submit"]');
-}
-
 
 test('is linked in the menu and reads nothing until asked', async () => {
     assert.equal(await page.locator('.sauce-options-menu-group a[href="/sauce/friends"]').count(), 1);
@@ -57,24 +51,16 @@ test('counts the rides and runs of the year with pauses', async () => {
     assert.ok(requests.slice(1).every((x, i) => x.ts - requests[i].ts >= 150));
 });
 
-test('manual entries and settings are kept and need no requests', async () => {
+test('settings are kept and need no requests', async () => {
     mock.requests.length = 0;
-    await addManual('https://www.strava.com/activities/9007/overview', 'Ben Sample');
-    await page.waitForSelector('.manual li:nth-child(1)');
-    await addManual('9008', 'Zoe Manual');
-    await page.waitForSelector('.manual li:nth-child(2)');
-    await addManual('not an activity', 'Nobody');
     await page.uncheck('input[name="following-only"]');
     await page.waitForSelector('.results tr:has-text("Stranger")');
     await page.reload();
     await page.waitForSelector('.results');
     assert.deepEqual(await rows(), [
-        'Ada Example|2|2|4', 'Ben Sample|2|1|3', 'Stranger Danger|1|1|2', 'Cleo <i>Test</i>|1|0|1',
-        'Zoe Manual|0|1|1',
+        'Ada Example|2|2|4', 'Ben Sample|1|1|2', 'Stranger Danger|1|1|2', 'Cleo <i>Test</i>|1|0|1',
     ]);
     assert.equal(await page.isChecked('input[name="following-only"]'), false);
-    await page.click('.manual-remove[data-activity="9008"]');
-    await page.waitForSelector('.manual li:nth-child(2)', {state: 'detached'});
     assert.equal(mock.requests.length, 0);
 });
 

@@ -124,18 +124,6 @@
     "friends_error": {
         "message": "No se pudieron leer tus actividades de Strava"
     },
-    "friends_manual": {
-        "message": "Personas que Strava no detectó"
-    },
-    "friends_manual_help": {
-        "message": "Añade a alguien que estuvo pero que Strava no muestra. Escribe el nombre exactamente como en Strava para sumarlo a la misma persona."
-    },
-    "friends_manual_activity": {
-        "message": "Enlace o ID de la actividad"
-    },
-    "friends_manual_other_year": {
-        "message": "No está entre las actividades contadas de este año"
-    },
     "flags": {
         "message": "Banderas"
     },

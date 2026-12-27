@@ -139,18 +139,6 @@
     "friends_error": {
         "message": "无法从 Strava 读取您的活动"
     },
-    "friends_manual": {
-        "message": "Strava 遗漏的人"
-    },
-    "friends_manual_help": {
-        "message": "添加参加了活动但 Strava 未列出的人。请按 Strava 上的名称准确填写，以便计入同一个人。"
-    },
-    "friends_manual_activity": {
-        "message": "活动链接或 ID"
-    },
-    "friends_manual_other_year": {
-        "message": "不在该年份已统计的活动中"
-    },
     "flags": {
         "message": "标志"
     },
