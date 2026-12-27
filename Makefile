@@ -81,6 +81,23 @@ unbuild-safari-release:
 lint:
 	$(NPATH)/eslint src
 
+test: $(BUILD)
+	$(MAKE) -j2 test-unit test-e2e
+
+test-unit:
+	node test/e2e/unit.mjs
+
+test-e2e:
+	node --test 'test/e2e/*.test.mjs'
+
+# Example: make shot ARGS="/sauce/friends --click .btn.scan --wait .results"
+shot: $(BUILD)
+	node test/e2e/shot.mjs $(ARGS)
+
+# Visible browser on the real Strava, for testing by hand
+browser: $(BUILD)
+	node test/e2e/open.mjs $(ARGS)
+
 translate:
 	$(TOOLPATH)/translate
 
@@ -114,4 +131,4 @@ lint-watch:
 	$(TOOLPATH)/lintwatch
 
 
-.PHONY: lint sass clean realclean packages manifest build deps
+.PHONY: lint test test-unit test-e2e shot browser sass clean realclean packages manifest build deps

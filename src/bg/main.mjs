@@ -13,6 +13,7 @@ import "./menu.js";
 import * as patron from './patron.mjs';
 import * as hist from './hist.mjs';
 import * as meta from './meta.mjs';
+import './friends.mjs';
 
 patron.initProxyExports();
 meta.initProxyExports();

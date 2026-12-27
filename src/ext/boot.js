@@ -254,6 +254,14 @@ function setCustomFont(options) {
             'src/site/patron.js',
         ],
     }, {
+        name: 'Sauce Friends',
+        pathMatch: /^\/sauce\/friends\b/,
+        stylesheets: ['friends.css'],
+        cssClass: ['sauce-friends'],
+        scripts: [
+            'src/site/friends.js',
+        ],
+    }, {
         name: 'Profile',
         pathMatch: /^\/(athletes|pros)\/[0-9]+\/?$/,
         stylesheets: ['profile.css'],

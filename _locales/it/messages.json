@@ -73,6 +73,66 @@
     "menu_performance_compare": {
         "message": "Confronta le attività"
     },
+    "menu_friends": {
+        "message": "Attività con amici"
+    },
+    "friends_intro": {
+        "message": "Scopri quante volte hai pedalato e corso con ogni persona."
+    },
+    "friends_year": {
+        "message": "Anno"
+    },
+    "friends_scan": {
+        "message": "Conta le attività"
+    },
+    "friends_rescan": {
+        "message": "Conta di nuovo"
+    },
+    "friends_not_scanned": {
+        "message": "Quest'anno non è ancora stato conteggiato. Ogni uscita e corsa viene verificata su Strava una alla volta, quindi può richiedere alcuni minuti."
+    },
+    "friends_listing": {
+        "message": "Lettura dell'elenco delle attività"
+    },
+    "friends_checking": {
+        "message": "Verifica dei partecipanti"
+    },
+    "friends_updated": {
+        "message": "Ultimo conteggio"
+    },
+    "friends_summary": {
+        "message": "C'erano altre persone in $1 delle tue $2 uscite e corse."
+    },
+    "friends_following_only": {
+        "message": "Solo le persone che seguo"
+    },
+    "friends_rides": {
+        "message": "Uscite in bici"
+    },
+    "friends_runs": {
+        "message": "Corse"
+    },
+    "friends_total": {
+        "message": "Totale"
+    },
+    "friends_nobody": {
+        "message": "Nessun altro è stato trovato nelle tue attività."
+    },
+    "friends_error": {
+        "message": "Impossibile leggere le tue attività da Strava"
+    },
+    "friends_manual": {
+        "message": "Persone non rilevate da Strava"
+    },
+    "friends_manual_help": {
+        "message": "Aggiungi qualcuno che c'era ma che Strava non mostra. Scrivi il nome esattamente come su Strava per associarlo alla stessa persona."
+    },
+    "friends_manual_activity": {
+        "message": "Link o ID dell'attività"
+    },
+    "friends_manual_other_year": {
+        "message": "Non è tra le attività conteggiate di quest'anno"
+    },
     "flags": {
         "message": "Bandiere"
     },

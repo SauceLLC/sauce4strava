@@ -1,0 +1,103 @@
+<header>
+    <h1>{{{/menu_friends}}}</h1>
+    <p>{{{intro}}}</p>
+</header>
+
+<section class="controls">
+    <label>{{{year}}}
+        <input type="number" name="year" min="1970" max="{{maxYear}}" step="1" value="{{year}}"
+               {{scanning ? 'disabled' : ''}}/>
+    </label>
+    <label>
+        <input type="checkbox" name="following-only" {{followingOnly ? 'checked' : ''}}/>
+        {{{following_only}}}
+    </label>
+    <% if (scanning) { %>
+        <button type="button" class="btn cancel">{{{/cancel}}}</button>
+    <% } else if (scan) { %>
+        <button type="button" class="btn scan">{{{rescan}}}</button>
+        <small>{{{updated}}}: {{humanDate(scan.ts)}}</small>
+    <% } else { %>
+        <button type="button" class="btn btn-primary scan">{{{scan}}}</button>
+    <% } %>
+</section>
+
+<% if (scanning) { %>
+    <section class="scan-progress" role="status">
+        <progress></progress>
+        <span class="listing">{{{listing}}}...</span>
+        <span class="checking hidden">{{{checking}}}: <span class="count"></span></span>
+    </section>
+<% } else if (error) { %>
+    <section class="error" role="alert"><b>{{{error}}}</b><br/>{{error}}</section>
+<% } %>
+
+<% if (scan) { %>
+    <section class="results">
+        <p class="summary">{{summary}}</p>
+        <% if (people.length) { %>
+            <table>
+                <thead>
+                    <tr>
+                        <th>{{{/name}}}</th>
+                        <th class="number">{{{rides}}}</th>
+                        <th class="number">{{{runs}}}</th>
+                        <th class="number">{{{total}}}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% for (const x of people) { %>
+                        <tr>
+                            <td>
+                                <% if (x.id != null) { %>
+                                    <a href="/athletes/{{x.id}}">{{x.name}}</a>
+                                <% } else { %>
+                                    {{x.name}}
+                                <% } %>
+                            </td>
+                            <td class="number">{{humanNumber(x.rides)}}</td>
+                            <td class="number">{{humanNumber(x.runs)}}</td>
+                            <td class="number"><b>{{humanNumber(x.total)}}</b></td>
+                        </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        <% } else { %>
+            <p>{{{nobody}}}</p>
+        <% } %>
+    </section>
+<% } else if (!scanning) { %>
+    <section>{{{not_scanned}}}</section>
+<% } %>
+
+<section class="manual">
+    <h2>{{{manual}}}</h2>
+    <p>{{{manual_help}}}</p>
+    <% if (manualEntries.length) { %>
+        <ul>
+            <% for (const x of manualEntries) { %>
+                <li>
+                    <b>{{x.name}}</b>
+                    <a href="/activities/{{x.activityId}}">{{x.activityName || x.activityId}}</a>
+                    <% if (scan && !x.activityName) { %>
+                        <small>{{{manual_other_year}}}</small>
+                    <% } %>
+                    <button type="button" class="btn btn-sm manual-remove" data-activity="{{x.activityId}}"
+                            data-name="{{x.name}}">{{{/remove}}}</button>
+                </li>
+            <% } %>
+        </ul>
+    <% } %>
+    <form>
+        <input type="text" name="activity" required placeholder="{{{manual_activity}}}"
+               aria-label="{{{manual_activity}}}" pattern="\s*(.*/activities/)?[0-9]+([\/?#].*)?\s*"/>
+        <input type="text" name="name" required placeholder="{{{/name}}}" aria-label="{{{/name}}}"
+               pattern=".*\S.*" list="sauce-friends-names"/>
+        <datalist id="sauce-friends-names">
+            <% for (const x of names) { %>
+                <option value="{{x}}"></option>
+            <% } %>
+        </datalist>
+        <button type="submit" class="btn">{{{/add}}}</button>
+    </form>
+</section>

@@ -1,0 +1,94 @@
+@use 'color';
+@use 'buttons';
+
+
+#sauce-friends-view {
+    @include buttons.uniform;
+
+    max-width: 50em;
+    margin: 0 auto;
+    padding: 2em 1em;
+
+    section {
+        margin: 1.5em 0;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .controls,
+    .scan-progress,
+    .manual form,
+    .manual li {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5em 1em;
+    }
+
+    label {
+        display: flex;
+        align-items: center;
+        gap: 0.5em;
+        margin: 0;
+    }
+
+    input {
+        margin: 0;
+
+        &:not([type="checkbox"]) {
+            height: auto;
+            padding: 0.3em 0.5em;
+            border: 1px solid color.shade(bg, 20%);
+            border-radius: 0.28em;
+            background-color: color.get(bg);
+            color: color.get(fg);
+        }
+
+        &[type="number"] {
+            width: 6em;
+        }
+
+        &[type="text"] {
+            flex: 1 1 14em;
+            width: auto;
+            min-width: 0;
+        }
+    }
+
+    .error {
+        color: var(--sauce-negative);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th,
+    td {
+        padding: 0.4em 0.6em;
+        text-align: left;
+        border-bottom: 1px solid color.shade(bg, 10%);
+
+        &.number {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+    }
+
+    .manual ul {
+        list-style: none;
+        margin: 1em 0;
+        padding: 0;
+    }
+
+    .manual li {
+        padding: 0.3em 0;
+
+        .btn {
+            margin-left: auto;
+        }
+    }
+}

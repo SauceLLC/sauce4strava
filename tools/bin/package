@@ -12,6 +12,8 @@ rsync -a \
     --exclude '.git*' \
     --exclude 'manifest*.json' \
     --exclude 'README.md' \
+    --exclude 'AGENTS.md' \
+    --exclude 'CLAUDE.md' \
     --exclude 'Makefile' \
     --exclude '.eslint*' \
     --exclude '*.swp*' \
